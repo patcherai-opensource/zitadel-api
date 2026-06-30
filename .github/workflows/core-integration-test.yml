@@ -44,7 +44,7 @@ jobs:
         with:
           go-version: ${{ inputs.go_version }}
       - 
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         timeout-minutes: 1
         name: restore core
         id: restore-core
@@ -57,7 +57,7 @@ jobs:
         name: set cache path
         run: echo "GO_CACHE_PATH=$(go env GOCACHE)" >> $GITHUB_OUTPUT
       - 
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         id: cache
         timeout-minutes: 1
         continue-on-error: true
@@ -92,7 +92,7 @@ jobs:
           flags: core-integration-tests-postgres
           token: ${{ secrets.CODECOV_TOKEN }}
       - 
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         name: cache results
         if: ${{ steps.cache.outputs.cache-hit != 'true' }}
         with:
@@ -124,7 +124,7 @@ jobs:
   #       with:
   #         go-version: ${{ inputs.go_version }}
   #     - 
-  #       uses: actions/cache/restore@v4
+  #       uses: actions/cache/restore@v6
   #       timeout-minutes: 1
   #       name: restore core
   #       with:
@@ -136,7 +136,7 @@ jobs:
   #       name: set cache path
   #       run: echo "GO_CACHE_PATH=$(go env GOCACHE)" >> $GITHUB_OUTPUT
   #     - 
-  #       uses: actions/cache/restore@v4
+  #       uses: actions/cache/restore@v6
   #       id: cache
   #       timeout-minutes: 1
   #       name: restore previous results
@@ -160,7 +160,7 @@ jobs:
   #         name: core-integration-tests-cockroach
   #         flags: core-integration-tests-cockroach
   #     - 
-  #       uses: actions/cache/save@v4
+  #       uses: actions/cache/save@v6
   #       name: cache results
   #       if: ${{ steps.cache.outputs.cache-hit != 'true' }}
   #       with:

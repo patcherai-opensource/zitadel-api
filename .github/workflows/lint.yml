@@ -87,7 +87,7 @@ jobs:
       with:
         go-version: ${{ inputs.go_version }}
     - 
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@v6
       timeout-minutes: 1
       name: restore core
       with:
